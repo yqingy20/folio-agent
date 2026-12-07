@@ -106,12 +106,19 @@ def order_title_request(message):
             reference,
             flags=re.I,
         )
-    clue = title_reply(reference)
-    if clue and not re.fullmatch(
-        r"(?:it|this|that|(?:the|this|that|my|an?|the same) (?:book|order))",
-        clue,
+    # A conversational reference can have polite suffixes. Resolve it from
+    # customer memory instead of searching for a book called "that order for me".
+    # Check the original reference so explicit title markers and quoted titles
+    # remain available to the title matcher.
+    if re.fullmatch(
+        r"(?:it|this|that|(?:the|this|that|my|an?|(?:the|this|that) same|same) (?:book|order))"
+        r"(?:[\s,]+(?:for me|please|thanks|thank you))*",
+        reference.strip(" \t\r\n.,!?"),
         re.I,
     ):
+        return None
+    clue = title_reply(reference)
+    if clue:
         return action, clue
     return None
 

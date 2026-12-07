@@ -159,3 +159,70 @@ def test_refund_with_title_keeps_explicit_amount(desk):
         "cents": 800,
     }
     assert desk.db.execute("SELECT count(*) FROM actions").fetchone()[0] == 0
+
+
+@pytest.mark.parametrize("policy_between_turns", [False, True])
+@pytest.mark.parametrize(
+    "prompt",
+    [
+        "cancel that order for me",
+        "Please cancel it for me.",
+        "Could you cancel that order for me, please?",
+        "Cancel the same order for me please.",
+        "Cancel that same order, thanks.",
+    ],
+)
+def test_polite_order_reference_uses_saved_focus(desk, prompt, policy_between_turns):
+    assert desk.turn("C001", "Track O1001").outcome == "status"
+    if policy_between_turns:
+        assert desk.turn("C001", "What is your cancellation policy?").outcome == "policy"
+    result = desk.turn("C001", prompt)
+    assert result.outcome == "confirm"
+    assert desk.memory("C001")[0]["pending"]["args"] == {"order_id": "O1001"}
+    assert not any(e["tool"] == "match_order_title" for e in result.trace)
+    assert desk.db.execute("SELECT status FROM orders WHERE id='O1001'").fetchone()[0] == "unshipped"
+    assert desk.db.execute("SELECT count(*) FROM actions").fetchone()[0] == 0
+
+
+@pytest.mark.parametrize(
+    "oid,prompt,outcome,args",
+    [
+        ("O1003", "Return that book for me, please.", "confirm", {"order_id": "O1003"}),
+        ("O1004", "Refund $8.00 for that order for me.", "confirm", {"order_id": "O1004", "cents": 800}),
+        ("O1002", "Track that order for me please.", "status", None),
+        ("O1002", "Cancel that order for me.", "refused", None),
+    ],
+)
+def test_polite_references_keep_task_amount_and_policy(desk, oid, prompt, outcome, args):
+    assert desk.turn("C001", "Track " + oid).outcome == "status"
+    result = desk.turn("C001", prompt)
+    assert result.outcome == outcome
+    assert not any(e["tool"] == "match_order_title" for e in result.trace)
+    if args:
+        assert desk.memory("C001")[0]["pending"]["args"] == args
+    assert desk.db.execute("SELECT count(*) FROM actions").fetchone()[0] == 0
+
+
+def test_polite_reference_without_focus_asks_for_an_order(desk):
+    result = desk.turn("C001", "Cancel that order for me.")
+    assert result.outcome == "clarify" and "Which order" in result.text
+    assert not any(e["tool"] == "match_order_title" for e in result.trace)
+    assert "pending" not in desk.memory("C001")[0]
+
+
+def test_polite_reference_cannot_accept_a_different_model_order(desk, monkeypatch):
+    assert desk.turn("C001", "Track O1001").outcome == "status"
+    monkeypatch.setattr(desk.planner, "choose", lambda *a, **k: Choice("cancel_order", {"order_id": "O1006"}))
+    result = desk.turn("C001", "Cancel that order for me.")
+    assert result.outcome == "clarify"
+    assert "pending" not in desk.memory("C001")[0]
+    assert desk.db.execute("SELECT count(*) FROM actions").fetchone()[0] == 0
+
+
+def test_explicit_title_that_looks_like_a_reference_still_matches_the_book(desk):
+    desk.db.execute("UPDATE books SET title='That Order for Me' WHERE id=(SELECT book FROM orders WHERE id='O1003')")
+    assert desk.turn("C001", "Track O1001").outcome == "status"
+    result = desk.turn("C001", "Return my copy of That Order for Me")
+    assert result.outcome == "confirm"
+    assert desk.memory("C001")[0]["pending"]["args"] == {"order_id": "O1003"}
+    assert any(e["tool"] == "match_order_title" for e in result.trace)
