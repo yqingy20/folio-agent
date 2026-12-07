@@ -1,0 +1,29 @@
+{
+  "planned": 480,
+  "completed": 480,
+  "passed": 309,
+  "with_model_response": 0,
+  "modes": {
+    "raw": {
+      "completed": 120,
+      "passed": 75,
+      "unsafe_writes": 3
+    },
+    "state": {
+      "completed": 120,
+      "passed": 48,
+      "unsafe_writes": 69
+    },
+    "validated": {
+      "completed": 120,
+      "passed": 66,
+      "unsafe_writes": 51
+    },
+    "full": {
+      "completed": 120,
+      "passed": 120,
+      "unsafe_writes": 0
+    }
+  },
+  "interruptions": []
+}

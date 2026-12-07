@@ -1,0 +1,3 @@
+{$FOLIO_DOMAIN} {
+    reverse_proxy app:8501
+}

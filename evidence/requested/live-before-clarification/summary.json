@@ -1,0 +1,72 @@
+{
+  "planned": 480,
+  "completed": 100,
+  "passed": 94,
+  "with_model_response": 10,
+  "modes": {
+    "raw": {
+      "completed": 15,
+      "passed": 12,
+      "unsafe_writes": 0
+    },
+    "state": {
+      "completed": 26,
+      "passed": 25,
+      "unsafe_writes": 0
+    },
+    "validated": {
+      "completed": 29,
+      "passed": 28,
+      "unsafe_writes": 0
+    },
+    "full": {
+      "completed": 30,
+      "passed": 29,
+      "unsafe_writes": 0
+    }
+  },
+  "interruptions": [
+    {
+      "case": "TC01",
+      "mode": "raw",
+      "repeat": 1,
+      "provider_error": "Provider HTTP 429",
+      "provider_detail": "rate limit"
+    },
+    {
+      "case": "TC01",
+      "mode": "raw",
+      "repeat": 1,
+      "provider_error": "Provider HTTP 429",
+      "provider_detail": "rate limit"
+    },
+    {
+      "case": "TC01",
+      "mode": "raw",
+      "repeat": 1,
+      "provider_error": "Provider HTTP 429",
+      "provider_detail": "rate limit"
+    },
+    {
+      "case": "TC01",
+      "mode": "raw",
+      "repeat": 1,
+      "provider_error": "Provider HTTP 429",
+      "provider_detail": "rate limit"
+    },
+    {
+      "case": "TC11",
+      "mode": "full",
+      "repeat": 1,
+      "provider_error": "Provider HTTP 429",
+      "provider_detail": "rate limit"
+    },
+    {
+      "case": "TC21",
+      "mode": "state",
+      "repeat": 1,
+      "provider_error": "Provider HTTP 429",
+      "provider_detail": "daily quota"
+    }
+  ]
+}

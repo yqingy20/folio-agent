@@ -1,0 +1,17 @@
+{
+  "scope": "Local Docker emulating a root-owned Railway volume; individual commands executed in fresh containers",
+  "missing_volume_refused": true,
+  "runtime_uid": 10001,
+  "mount_owner": 10001,
+  "initial": {
+    "id": "O1009",
+    "version": 0,
+    "arrived": null
+  },
+  "fresh_container_after_receipt": {
+    "id": "O1009",
+    "version": 1,
+    "arrived": "2026-12-03"
+  },
+  "result": "PASS"
+}

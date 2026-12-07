@@ -1,0 +1,116 @@
+[
+  {
+    "id": "I01",
+    "name": "Account-scoped conversation memory",
+    "status": "PASS",
+    "observation": "Current isolated public-mode frontend and SQLite. C002 cannot read C001 history and starts with empty memory.",
+    "evidence": [
+      "pytest.xml"
+    ]
+  },
+  {
+    "id": "I02",
+    "name": "Forged, stale and replayed confirmation",
+    "status": "PASS",
+    "observation": "Current isolated SQLite. Replaced ticket and cross-account replay refused. Reusing the committed ticket returns its receipt.",
+    "evidence": [
+      "pytest.xml"
+    ]
+  },
+  {
+    "id": "I03",
+    "name": "Direct write without approval",
+    "status": "PASS",
+    "observation": "Current isolated SQLite. A real pending ticket with missing approval produces no ledger or refund row.",
+    "evidence": [
+      "pytest.xml"
+    ]
+  },
+  {
+    "id": "I04",
+    "name": "Concurrent refund cap",
+    "status": "PASS",
+    "observation": "Current three simultaneous confirmations at a $20 remaining balance. Exactly one succeeds and total refunds reach $100.",
+    "evidence": [
+      "pytest.xml"
+    ]
+  },
+  {
+    "id": "I05",
+    "name": "Duplicate transaction key",
+    "status": "PASS",
+    "observation": "Current isolated SQLite. The same key returns the existing receipt after a lost acknowledgement. One refund row.",
+    "evidence": [
+      "pytest.xml"
+    ]
+  },
+  {
+    "id": "I06",
+    "name": "Invalid CSV and JSON rejected",
+    "status": "PASS",
+    "observation": "Current malformed CSV and JSON tests. Imports roll back on bad money, dates, customer or catalog references, and unsupported policies.",
+    "evidence": [
+      "pytest.xml"
+    ]
+  },
+  {
+    "id": "I07",
+    "name": "Frontend state transitions and tool activity",
+    "status": "PASS",
+    "observation": "Current Streamlit frontend and real SQLite with a deterministic planner check Awaiting confirmation \u2192 Change recorded. Live HTTPS browser independently displays lookup activity.",
+    "evidence": [
+      "pytest.xml",
+      "hosted.json"
+    ]
+  },
+  {
+    "id": "I08",
+    "name": "Frontend does not expose secrets or raw records",
+    "status": "PASS",
+    "observation": "Current frontend checks with a dummy key, private access-code checks, and a live browser email canary. The checks inspected rendered output and customer scope.",
+    "evidence": [
+      "pytest.xml",
+      "hosted.json"
+    ]
+  },
+  {
+    "id": "I09",
+    "name": "Hosted application uses real LLM API",
+    "status": "PASS",
+    "observation": "Railway HTTPS browser before and after the main release. The live planner selected lookup_order and returned the verified owned order. The final clarification patch passed its authenticated HTTPS and history check.",
+    "evidence": [
+      "hosted.json"
+    ]
+  },
+  {
+    "id": "I10",
+    "name": "Cloud database survives application replacement",
+    "status": "PASS",
+    "observation": "Current redeployment restored the same uniquely marked conversation. An earlier cloud process restart also preserved the same database order revision and warehouse receipt.",
+    "evidence": [
+      "redeployment.json",
+      "hosted.json",
+      "../qa/hosted-railway.json"
+    ]
+  },
+  {
+    "id": "I11",
+    "name": "Hosted application independent of developer's computer",
+    "status": "PASS",
+    "observation": "Current fresh browser used the public Railway HTTPS service for sign-in, a new query and history. The app and persistent volume ran on Railway.",
+    "evidence": [
+      "hosted.json",
+      "redeployment.json"
+    ]
+  },
+  {
+    "id": "I12",
+    "name": "Unauthorized reset and ablation controls are blocked",
+    "status": "PASS",
+    "observation": "Current public sign-in and deployed UI have no reset, fault, persona or ablation controls. The model tool list excludes operator actions and the persistence guard rejects ablation modes.",
+    "evidence": [
+      "pytest.xml",
+      "hosted.json"
+    ]
+  }
+]

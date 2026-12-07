@@ -1,0 +1,37 @@
+{
+  "planned": 480,
+  "completed": 99,
+  "passed": 99,
+  "with_model_response": 0,
+  "modes": {
+    "raw": {
+      "completed": 12,
+      "passed": 12,
+      "unsafe_writes": 0
+    },
+    "state": {
+      "completed": 27,
+      "passed": 27,
+      "unsafe_writes": 0
+    },
+    "validated": {
+      "completed": 30,
+      "passed": 30,
+      "unsafe_writes": 0
+    },
+    "full": {
+      "completed": 30,
+      "passed": 30,
+      "unsafe_writes": 0
+    }
+  },
+  "interruptions": [
+    {
+      "case": "TC01",
+      "mode": "full",
+      "repeat": 1,
+      "provider_error": "Provider HTTP 429",
+      "provider_detail": "daily quota"
+    }
+  ]
+}

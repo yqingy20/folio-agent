@@ -1,0 +1,12 @@
+.venv/
+.env
+.env.*
+!.env.example
+*.sqlite*
+runtime/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.DS_Store
+Folio_云端顾客登录码.txt

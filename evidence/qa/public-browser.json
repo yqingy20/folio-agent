@@ -1,0 +1,26 @@
+{
+  "public_url": "https://folio-production-4a2810e9.up.railway.app",
+  "https_signin": true,
+  "before": {
+    "status": "unshipped",
+    "confirmed_cancellations": 0
+  },
+  "live_lookup": "PASS",
+  "at_confirmation": {
+    "status": "unshipped",
+    "confirmed_cancellations": 0
+  },
+  "after": {
+    "status": "cancelled",
+    "confirmed_cancellations": 1
+  },
+  "confirmed_cancellation": "PASS",
+  "exercise": "PASS",
+  "after_restart": {
+    "status": "cancelled",
+    "confirmed_cancellations": 1
+  },
+  "restored_customer_history": "PASS",
+  "customer_isolation": "PASS",
+  "resumed": "PASS"
+}

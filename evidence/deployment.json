@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04",
+  "public_url": "https://folio-production-4a2810e9.up.railway.app",
+  "remote_deployment": "DEPLOYED · Railway production",
+  "independent_https_smoke": "PASS · fresh external browser with authenticated, live OpenRouter lookup",
+  "remote_restart_verification": "PASS · fresh process, matching receipt, cancellation, and conversation history",
+  "local_browser_real_model": "qa/browser.json",
+  "local_docker_real_model_attempt": "qa/container-browser.json",
+  "local_docker_persistence": "qa/volume.json",
+  "paid_infrastructure_purchased": false,
+  "local_final_image_browser_guard": "qa/container-policy.json",
+  "cloud_storage": "/data/desk.sqlite on a 500 MB Railway volume",
+  "https_health": "HTTP 200 · ok",
+  "model_authentication": "OpenRouter HTTP 200 from the running service",
+  "test_account": "C020",
+  "demo_account": "C001",
+  "browser_evidence": "qa/public-browser.json",
+  "restart_evidence": "qa/hosted-railway.json",
+  "initial_auth_error": "The initial browser sign-in worked but chat returned 401; the configured key had extra copied text. Corrected and retested.",
+  "hosting_plan_at_deployment": "30-day Railway trial, $5 remaining before deployment",
+  "temporary_operator_key_removed": true
+}

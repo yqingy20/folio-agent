@@ -1,0 +1,10 @@
+{
+  "checked_utc": "2026-12-05T14:34:10.620Z",
+  "url": "https://folio-production-4a2810e9.up.railway.app/",
+  "deployment": "99ab5552-35ab-4804-ae9a-c6c9fe609d20",
+  "prompt": "Track O1002",
+  "passed": true,
+  "model_reported": "gemini-3.6-flash",
+  "tool_called": "lookup_order",
+  "result": "O1002 is shipped."
+}

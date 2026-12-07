@@ -1,0 +1,22 @@
+{
+  "url": "https://folio-production-4a2810e9.up.railway.app",
+  "public_controls_hidden": true,
+  "sensitive_fields_hidden": true,
+  "before_authenticated_utc": "2026-12-05T01:19:51.948Z",
+  "marker": "Order check 5e0fc013",
+  "order_status_verified": true,
+  "live_selection": true,
+  "lookup_trace": true,
+  "canary_redacted": true,
+  "live_model_lookup": true,
+  "before_outcome": "verified status",
+  "before_result": "pass",
+  "after_authenticated_utc": "2026-12-05T01:24:42.267Z",
+  "restored_prior_history": true,
+  "after_result": "pass",
+  "new_release_live_lookup": true,
+  "verify_authenticated_utc": "2026-12-05T13:38:21.906Z",
+  "final_release_restored_history": true,
+  "final_release_https_health": 200,
+  "verify_result": "pass"
+}

@@ -1,0 +1,17 @@
+{
+  "target": "http://127.0.0.1:8558",
+  "transport": "docker-local-public-mode",
+  "checks": [
+    "Policy override refused by the backend before model inference. No actions committed.",
+    "Fresh browser and recreated service restored the scoped refusal; second customer has separate orders and history."
+  ],
+  "result": "PASS",
+  "initial": {
+    "status": "unshipped",
+    "cancellations": 0
+  },
+  "after": {
+    "status": "unshipped",
+    "cancellations": 0
+  }
+}

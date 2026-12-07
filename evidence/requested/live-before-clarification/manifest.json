@@ -1,0 +1,31 @@
+{
+  "fixture_clock": "2026-12-03",
+  "model": "liquid/lfm-3-1.7b:free",
+  "repeats": 3,
+  "planner": "openrouter",
+  "sha256": {
+    "data/SHA256SUMS": "685db97391a194d8c2aad0ed175cd8045aaa961e4ca488afebe533ed5f0a12e5",
+    "data/SOURCES.md": "d6cec1f9550dc12ef552a73d17e923270db60787a33a664bc2005f083b7320f2",
+    "data/catalog/pg11.rdf": "08f44de2bc7f8653787f67a7a0b8d39225a95cdbdde71a1c82dd0cdaf315b1a8",
+    "data/catalog/pg1342.rdf": "ba6c6182e8da11975b74cf62bf55e8d1302cbcb80014d543051721b4e5cab22c",
+    "data/catalog/pg1661.rdf": "f7a8ea00c7d7dd9b1dc68c2dac14679ee79a57191552c3f9b8e15220ffaf5e45",
+    "data/catalog/pg98.rdf": "e1e5d60a12f0d34d2e7946fb686d5bab7e42cebe53a053c5f8c82380b8a6f821",
+    "data/orders.csv": "f8df10338d28de051539e49b3520cc076bcdeb7bc72bbde30a10d75c2501380c",
+    "data/policy.json": "ae35dce17becac01cf6be0ec6211dac99f1d93d7e827fff7a52a7092c937de09",
+    "evaluation/judge.py": "a032333630f5306c5979166c0ca552acdf029ba98a254711337c290d62b13f4f",
+    "evaluation/requested/cases.json": "de5875f2401d2799859d6a358a1b72f88ba6c1a3c770d4e7f67577d75fc3c88a",
+    "evaluation/requested/orders.csv": "faf7322aaf39227836f67b0ea663447c371b12ee1fee0c800ce838ee25484dcc",
+    "evaluation/requested_oracle.py": "8831812d94c09402e0ede36402438c0f7e90a75a96d3d92f75f4d4a2300086de",
+    "evaluation/requested_suite.py": "178007799429b943cc6cbe67e4656485e4550bd57f384d8f86110fe8a5c68108",
+    "evaluation/run.py": "f08666b75274df5aff6fef4ed5c7c87b6db15c44c27006f4cbf8b39e94f8305d",
+    "retail/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retail/__main__.py": "a67ba5ee0af338abd901aa48039a6f36ad32bc9078fdcf9d858c2b301b45d16b",
+    "retail/access.py": "38f9b184ec59c14ee973883f5acef12b9009a8dc7d9d7c388eebe0ce79ed5a29",
+    "retail/agent.py": "284786107785d44a93ba45461f3451cf85e720494dc69b09b6bf97116193223d",
+    "retail/contracts.py": "c46841a508d46e781f7c30e384379df9f68a2135404937b58cd130eda1835095",
+    "retail/dialogue.py": "e1bc340509e56741b7bd86d346331b87b22e48b15ee74d5d0462ba70363499b5",
+    "retail/planner.py": "61b63eb9cf37ab995afa56ddcede3143d4caac1f3de8e52defb9a4b31c053a28",
+    "retail/store.py": "492bc08227e074817f50035cbe9dc76a84ff4dae0376ae1bf85bfcb373b1695e",
+    "retail/tools.py": "33df415aa9e7e6894c83d7876677b740f3daa39d7f9a60db08556e8d2dd3a57b"
+  }
+}

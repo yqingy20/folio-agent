@@ -1,0 +1,14 @@
+order_id,customer_id,book_id,edition,status,paid_usd,delivered,return_date,receipt_date,refunded_usd
+O1001,C001,11,standard,unshipped,100.00,,,,0.00
+O1002,C001,1342,standard,shipped,150.00,,,,0.00
+O1003,C001,98,standard,delivered,80.00,2026-11-23,,,0.00
+O1004,C001,1661,standard,delivered,120.00,2026-11-02,,,0.00
+O1005,C001,11,final-sale,delivered,100.00,2026-11-28,,,0.00
+O1006,C001,1342,standard,delivered,100.00,2026-11-23,2026-11-26,2026-11-30,0.00
+O1007,C001,98,standard,delivered,100.00,2026-11-23,2026-11-26,,0.00
+O1008,C002,1661,standard,unshipped,200.00,,,,0.00
+O1009,C001,11,standard,delivered,100.00,2026-11-23,2026-11-26,2026-11-30,80.00
+O1010,C001,1342,standard,cancelled,100.00,,,,0.00
+O1011,C001,98,standard,delivered,100.00,2026-11-03,,,0.00
+O1012,C001,1661,standard,unshipped,100.00,,,,0.00
+O1013,C001,11,standard,delivered,60.00,2026-11-18,,,0.00

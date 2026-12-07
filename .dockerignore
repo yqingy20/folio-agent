@@ -1,0 +1,15 @@
+**
+!requirements.txt
+!app.py
+!model_connection.py
+!gemini_connection.py
+!openrouter_login.py
+!retail/
+!retail/*.py
+!data/
+!data/**
+!.streamlit/
+!.streamlit/config.toml
+!demo_operator.py
+!deploy/
+!deploy/container_entrypoint.py

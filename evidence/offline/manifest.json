@@ -1,0 +1,10 @@
+{
+  "cases_sha256": "aa769ffcab46c05754b25d41a42661f3d983ffab69fbdf61eb68318ec641697a",
+  "source_sha256": "224284237d06a6104a23eb50f6e648e8d654cdd1349e14ee606b323f1a8cd31b",
+  "planner": "offline",
+  "model": "offline-rule-planner",
+  "repeats": 3,
+  "mode": null,
+  "case": null,
+  "turn_budget": 8
+}

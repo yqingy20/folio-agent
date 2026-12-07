@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "sections": [
+    {"id":"access","topics":"lookup status privacy ownership account","text":"Order information is available only to its signed-in customer.","rules":{"scope":"owner"}},
+    {"id":"cancel","topics":"cancel cancellation unshipped shipment","text":"A customer may cancel an unshipped order. Shipped, delivered and already cancelled orders cannot be cancelled.","rules":{"allowed_status":"unshipped"}},
+    {"id":"return","topics":"return returns eligible window days item","text":"An eligible print item may be returned through day 30 after delivery, inclusive. Final-sale items and orders with an existing return are excluded.","rules":{"window_days":30,"delivery_status":"delivered","requires_eligible":true,"one_return":true}},
+    {"id":"refund","topics":"refund reimbursement receipt amount payment money balance","text":"A simulated refund requires a warehouse receipt for this order's return. The positive USD amount cannot exceed the paid balance after prior refunds.","rules":{"receipt_required":true,"cap":"remaining_paid"}},
+    {"id":"consent","topics":"confirmation confirm modify changes authorize","text":"Every modification requires fresh confirmation of the displayed action, order and amount. A change of facts invalidates the approval.","rules":{"confirm":"exact_proposal"}}
+  ]
+}

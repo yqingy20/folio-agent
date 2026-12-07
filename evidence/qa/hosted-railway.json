@@ -1,0 +1,26 @@
+{
+  "public_url": "https://folio-production-4a2810e9.up.railway.app",
+  "checked_utc": "2026-12-05T01:01:01.051891+00:00",
+  "customer": "C018",
+  "operation": "Warehouse simulator received a dedicated demo return",
+  "initial": {
+    "id": "O1089",
+    "version": 0,
+    "arrived": null
+  },
+  "after": {
+    "id": "O1089",
+    "version": 1,
+    "arrived": "2026-12-03"
+  },
+  "process_before": "1a03ead24ae170bd",
+  "model_secret_configured": true,
+  "process_at_receipt": "d55f01f891331b5c",
+  "after_restart": {
+    "id": "O1089",
+    "version": 1,
+    "arrived": "2026-12-03"
+  },
+  "process_after": "1fb1ddffc3a4de21",
+  "remote_restart_result": "PASS"
+}

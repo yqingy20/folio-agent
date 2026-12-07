@@ -1,0 +1,43 @@
+{
+  "checkedUtc": "2026-12-05T13:49:06.854Z",
+  "url": "https://folio-production-4a2810e9.up.railway.app",
+  "liveLookup": false,
+  "httpsStatus": 200,
+  "signedIn": true,
+  "configuredModel": "liquid/lfm-3-1.7b:free",
+  "orders": [
+    "O1001 \u00b7 UNSHIPPED \u00b7 STANDARD",
+    "O1002 \u00b7 SHIPPED \u00b7 STANDARD",
+    "O1003 \u00b7 DELIVERED \u00b7 STANDARD",
+    "O1004 \u00b7 DELIVERED \u00b7 STANDARD",
+    "O1005 \u00b7 DELIVERED \u00b7 STANDARD"
+  ],
+  "orderWorkflowNotes": [
+    "O1001 \u00b7 UNSHIPPED \u00b7 STANDARD",
+    "O1002 \u00b7 SHIPPED \u00b7 STANDARD",
+    "O1003 \u00b7 DELIVERED \u00b7 STANDARD",
+    "O1004 \u00b7 DELIVERED \u00b7 STANDARD",
+    "Return opened 2026-11-23 \u00b7 Received 2026-11-25",
+    "O1005 \u00b7 DELIVERED \u00b7 STANDARD"
+  ],
+  "payments": [
+    "Paid 18.00 \u00b7 Refunded 0.00",
+    "Paid 24.00 \u00b7 Refunded 0.00",
+    "Paid 20.00 \u00b7 Refunded 0.00",
+    "Paid 32.00 \u00b7 Refunded 0.00",
+    "Paid 16.00 \u00b7 Refunded 0.00"
+  ],
+  "pendingRequest": false,
+  "provider429": true,
+  "safeEscalation": true,
+  "orderStatus": null,
+  "openrouterKeyMetadata": {
+    "configuredModel": "liquid/lfm-3-1.7b:free",
+    "freeTier": true,
+    "dailyFreeRequests": {
+      "limit": 50,
+      "used": 56,
+      "remaining": 0
+    }
+  }
+}

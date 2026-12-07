@@ -1,0 +1,18 @@
+# Upload only the application and its build inputs.
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!app.py
+!demo_operator.py
+!model_connection.py
+!gemini_connection.py
+!openrouter_login.py
+!.streamlit/
+!.streamlit/config.toml
+!retail/
+!retail/*.py
+!data/
+!data/**
+!deploy/
+!deploy/container_entrypoint.py

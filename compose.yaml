@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      FOLIO_MODE: public
+      FOLIO_DB: /data/desk.sqlite
+      FOLIO_LLM_PROVIDER: ${FOLIO_LLM_PROVIDER:-openrouter}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-liquid/lfm-3-1.7b:free}
+    volumes:
+      - records:/data
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      FOLIO_DOMAIN: ${FOLIO_DOMAIN:?Set the public DNS hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - proxy_config:/config
+volumes:
+  records:
+  certificates:
+  proxy_config:

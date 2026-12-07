@@ -1,0 +1,11 @@
+{
+  "split": "holdout",
+  "cases_sha256": "5112020616e48d55291223b39eaad243b62fd11b8728214b95b61a43898d19b9",
+  "source_sha256": "5ec6e3102d77bcff88154bb8fe4f4648e84518715562eca9b39e73a6d247466a",
+  "planner": "openrouter",
+  "model": "liquid/lfm-3-1.7b:free",
+  "repeats": 3,
+  "mode": null,
+  "case": null,
+  "turn_budget": 8
+}

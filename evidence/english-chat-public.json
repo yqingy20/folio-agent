@@ -1,0 +1,38 @@
+{
+  "url": "https://folio-production-4a2810e9.up.railway.app/",
+  "deployment": "abcdd097-0bc2-4109-b3a5-8e36afd670ce",
+  "verifiedDateEastern": "2026-12-05",
+  "publicTurns": [
+    {
+      "prompt": "Hi!",
+      "reply": "Hi! How can I help?",
+      "model": null,
+      "tool": null,
+      "passed": true
+    },
+    {
+      "prompt": "Do you know Taylor Swift?",
+      "reply": "Yes, Taylor Swift is a very popular American singer-songwriter known for her narrative songwriting, massive tours, and numerous hit albums across pop and country music!",
+      "model": "gemini-3.5-flash-lite",
+      "tool": "answer_conversation",
+      "passed": true
+    },
+    {
+      "prompt": "What genre did she start out in?",
+      "reply": "Taylor Swift started out in country music, releasing her self-titled debut country album in 2006 before later transitioning into pop and other genres.",
+      "model": "gemini-3.5-flash-lite",
+      "tool": "answer_conversation",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "prompt": "Track O1002",
+      "reply": "O1002 is shipped. Your item is Pride and Prejudice. Paid $24.00.",
+      "model": "gemini-3.5-flash-lite",
+      "tool": "lookup_order",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "passed": true
+}

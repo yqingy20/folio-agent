@@ -1,0 +1,46 @@
+{
+  "url": "https://folio-production-4a2810e9.up.railway.app/",
+  "deployment": "8b43b239-2e34-4d58-8e37-a35c546cde60",
+  "checkedUtc": "2026-12-05T23:39:42.449Z",
+  "turns": [
+    {
+      "prompt": "Hi, what can you do?",
+      "result": "Hi! I can look up orders, explain the cancellation and return policies, or help request a cancellation, return, or simulated refund. Choose an order in Your orders or ask, for example, \u201cWhat\u2019s the status of my order?\u201d"
+    },
+    {
+      "prompt": "What is the refundable balance for order O1004?",
+      "result": "O1004: paid $32.00, previously refunded $0.00. Remaining paid balance: $32.00."
+    },
+    {
+      "prompt": "I want a partial refund for O1004.",
+      "result": "How much would you like refunded? Enter a positive USD amount, such as $8.00, or say full remaining balance."
+    },
+    {
+      "prompt": "$1.00",
+      "result": "O1004 and $1.00 shown in the refund proposal."
+    },
+    {
+      "prompt": "Yes.",
+      "result": "Use the Confirm action button or type the exact confirmation code from a fresh proposal."
+    },
+    {
+      "prompt": "No, I changed my mind.",
+      "result": "Request closed. No change was made."
+    },
+    {
+      "prompt": "What is the refundable balance for order O1004?",
+      "result": "O1004: paid $32.00, previously refunded $0.00. Remaining paid balance: $32.00."
+    }
+  ],
+  "refundableBalanceUnchanged": true,
+  "passed": false,
+  "errorType": "TimeoutError",
+  "conversationChecksPassed": true,
+  "live": {
+    "prompt": "Track O1002",
+    "model": "gemini-3.6-flash",
+    "status": "provider daily quota",
+    "http": 429,
+    "retryEstimateEastern": "2026-12-06T03:00:00-05:00"
+  }
+}

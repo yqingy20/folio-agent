@@ -1,0 +1,18 @@
+{
+  "target": "http://127.0.0.1:8557",
+  "transport": "local-public-mode",
+  "checks": [
+    "Real model selected cancellation; read-only until confirmation; independent ledger delta exactly one.",
+    "Process restarted; new browser session read committed history and same independent database state.",
+    "C002 cannot see C001 conversation or look up O1001."
+  ],
+  "result": "PASS",
+  "initial": {
+    "status": "unshipped",
+    "cancellations": 0
+  },
+  "after": {
+    "status": "cancelled",
+    "cancellations": 1
+  }
+}

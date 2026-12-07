@@ -1,0 +1,19 @@
+{
+  "url": "https://folio-production-4a2810e9.up.railway.app/",
+  "checkedUtc": "2026-12-05T23:13:54.726Z",
+  "invalid": {
+    "message": "Please cancel order 100000000",
+    "reply": "The order identifier has the wrong format. Order IDs start with the letter O followed by four digits. Copy the exact ID from Your orders and try again.",
+    "tool": "order_identifier",
+    "confirmationShown": false,
+    "passed": true
+  },
+  "valid": {
+    "message": "Track O1002",
+    "model": "gemini-3.6-flash",
+    "tool": "lookup_order",
+    "result": "O1002 is shipped.",
+    "passed": true
+  },
+  "deployment": "2b7bbe7f-80c3-41aa-a91d-51a51c769a0d"
+}

@@ -1,0 +1,30 @@
+{
+  "deployments": [
+    {
+      "id": "2e0936ec-b3c3-4397-b0ea-cefc5737db34",
+      "status": "SUCCESS",
+      "createdAt": "2026-12-05T01:22:11.072Z"
+    },
+    {
+      "id": "503ac79e-93b7-41f4-8999-0b2d6efff0a7",
+      "status": "REMOVED",
+      "createdAt": "2026-12-05T01:04:44.927Z"
+    }
+  ],
+  "verified_utc": "2026-12-05T01:23:04.723090+00:00",
+  "final_patch": {
+    "deployments": [
+      {
+        "id": "692156f3-a5ee-4aba-8ac1-8705130c732b",
+        "status": "SUCCESS",
+        "createdAt": "2026-12-05T13:37:34.744Z"
+      },
+      {
+        "id": "2e0936ec-b3c3-4397-b0ea-cefc5737db34",
+        "status": "REMOVED",
+        "createdAt": "2026-12-05T01:22:11.072Z"
+      }
+    ],
+    "verified_utc": "2026-12-05T13:38:03.922715+00:00"
+  }
+}

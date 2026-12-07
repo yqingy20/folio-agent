@@ -1,0 +1,11 @@
+{
+  "split": "dev",
+  "cases_sha256": "aa769ffcab46c05754b25d41a42661f3d983ffab69fbdf61eb68318ec641697a",
+  "source_sha256": "5ec6e3102d77bcff88154bb8fe4f4648e84518715562eca9b39e73a6d247466a",
+  "planner": "openrouter",
+  "model": "liquid/lfm-3-1.7b:free",
+  "repeats": 1,
+  "mode": "full",
+  "case": "R04",
+  "turn_budget": 8
+}

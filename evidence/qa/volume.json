@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "scope": "Local Docker; warehouse database write; no model inference",
+  "image_id": "sha256:19027cd235a76aec51460731357749e8e6d68dd05e26209a738ace411f7f6b03",
+  "database": "/data/desk.sqlite",
+  "health": "ok before and after recreation",
+  "before": {
+    "id": "O1009",
+    "opened": "2026-11-23",
+    "arrived": null,
+    "version": 0
+  },
+  "after": {
+    "id": "O1009",
+    "opened": "2026-11-23",
+    "arrived": "2026-12-03",
+    "version": 1
+  },
+  "fresh_container_same_volume": {
+    "id": "O1009",
+    "opened": "2026-11-23",
+    "arrived": "2026-12-03",
+    "version": 1
+  }
+}
