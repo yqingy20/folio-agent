@@ -17,21 +17,63 @@ st.set_page_config(
 )
 STYLE = """
 <style>
-.stMainBlockContainer {max-width:1330px;padding-top:2.5rem}
-h1,h2,h3 {font-family:Georgia,'Times New Roman',serif!important;letter-spacing:-.025em}
-h1 {font-weight:500!important} [data-testid="stSidebar"] {border-right:1px solid #d4ddd6}
-.folio-brand {font:600 1.75rem/1.4 Georgia,serif;color:#164f43;border-bottom:2px solid #246451;padding-bottom:.7rem}
-.desk-label {font:650 .77rem/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#426358}
-.stButton button {min-height:44px}
-[data-testid="stChatMessage"] {border:1px solid #d9e1d9;border-radius:.7rem}
-[data-testid="stChatMessage"] p {overflow-wrap:anywhere}
-@media(max-width:700px){.stMainBlockContainer{padding-top:4.75rem}h1{font-size:2.1rem!important}}
+:root { --folio-ink:#172f2b; --folio-accent:#176454; --folio-line:#d4ddd6;
+        --folio-paper:#fffefa; }
+.stMainBlockContainer {max-width:1320px; padding-top:3.35rem;}
+h1,h2,h3 {font-family:Georgia,'Times New Roman',serif!important; letter-spacing:-.025em;}
+h1 {font-size:clamp(2.25rem,5vw,3.15rem)!important; font-weight:500!important;}
+h3 {font-size:1.42rem!important;}
+[data-testid="stSidebar"] {border-right:1px solid var(--folio-line);}
+.folio-brand {font:600 1.7rem/1.4 Georgia,serif; color:#164f43;
+  border-bottom:1px solid var(--folio-line); padding-bottom:.8rem;}
+.st-key-folio_signin {width:min(100%,31rem)!important; margin:clamp(1rem,8vh,5rem) auto 0;}
+.stApp:has(.st-key-folio_signin) :is([data-testid="stSidebar"],[data-testid="stExpandSidebarButton"]) {display:none;}
+.st-key-folio_signin h1 {font-size:clamp(2.1rem,5vw,2.9rem)!important;}
+.st-key-folio_signin [data-testid="stForm"] {background:var(--folio-paper); border-radius:14px;}
+.stButton button, .stFormSubmitButton button, [role="tab"] {min-height:44px;}
+.stApp button:focus-visible, .stApp a:focus-visible, .stApp [role="tab"]:focus-visible {
+  outline:2px solid var(--folio-accent); outline-offset:3px;}
+.stApp ::selection {color:var(--folio-ink); background:#c7e2d3;}
+.stApp textarea, .stApp input {caret-color:var(--folio-accent);}
+[data-testid="stChatMessage"] {background:transparent; border-radius:12px; padding:.66rem .8rem;}
+[data-testid="stChatMessage"] [data-testid="stIconMaterial"] {color:#164f43;}
+.st-key-folio_messages pre, .st-key-folio_trace pre {white-space:pre-wrap; overflow-wrap:anywhere;}
+.st-key-folio_activity [data-testid="stVerticalBlockBorderWrapper"] {border-radius:14px;}
+.st-key-folio_trace {margin-top:.15rem;}
+[class*="st-key-folio_trace_event_"] {padding:.27rem 0 .45rem; border-bottom:1px solid var(--folio-line);}
+[class*="st-key-folio_trace_event_"]:last-child {border-bottom:0;}
+[class*="st-key-folio_trace_event_"] code {color:#125346; overflow-wrap:anywhere;}
+.st-key-folio_orders {font-variant-numeric:tabular-nums;}
+[class*="st-key-folio_order_card_"] h3 {padding-top:0; line-height:1.2;}
+@media (max-width:760px) {
+  .stMainBlockContainer {padding-top:3.5rem;}
+  .st-key-folio_signin {margin-top:1rem;}
+  [data-testid="stHorizontalBlock"] {flex-wrap:wrap!important;}
+  [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {flex:1 1 100%!important; min-width:0!important;}
+}
 </style>
 """
 
+ACTIVITY = {
+    "confirm": ("Awaiting confirmation", "orange"),
+    "status": ("Order checked", "green"),
+    "eligibility": ("Return eligibility checked", "green"),
+    "balance": ("Refundable balance checked", "green"),
+    "done": ("Change recorded", "green"),
+    "refused": ("Policy refusal", "orange"),
+    "escalated": ("Support needed", "red"),
+    "clarify": ("Needs details", "blue"),
+    "help": ("How I can help", "gray"),
+    "conversation": ("Conversation reply", "gray"),
+    "out_of_scope": ("Outside Folio support", "gray"),
+    "already_done": ("Receipt verified", "green"),
+    "dismissed": ("Request closed", "gray"),
+    "policy": ("Policy retrieved", "green"),
+}
+
 
 def main(db):
-    st.markdown(STYLE, unsafe_allow_html=True)
+    st.html(STYLE)
     st.sidebar.markdown(
         '<div class="folio-brand">Folio Books</div>', unsafe_allow_html=True
     )
@@ -39,17 +81,22 @@ def main(db):
         access_tables(db)
         owner = login_owner(db, st.session_state.get("customer_credential"))
         if not owner:
-            st.title("Folio customer sign-in")
-            st.write(
-                "Enter the private access code supplied by your demo operator to open your orders."
-            )
-            with st.form("sign-in", clear_on_submit=True):
-                code = st.text_input("Customer access code", type="password")
-                if st.form_submit_button("Open my orders"):
-                    if login_owner(db, code.strip()):
-                        st.session_state.customer_credential = code.strip()
-                        st.rerun()
-                    st.error("This access code is unavailable.")
+            with st.container(key="folio_signin"):
+                st.title("Folio customer sign-in", anchor=False)
+                st.write(
+                    "Use your demo access code to open your orders and conversation."
+                )
+                with st.form("sign-in", clear_on_submit=True):
+                    code = st.text_input("Customer access code", type="password")
+                    if st.form_submit_button(
+                        "Open my orders", type="primary", width="stretch"
+                    ):
+                        if login_owner(db, code.strip()):
+                            st.session_state.customer_credential = code.strip()
+                            st.rerun()
+                        st.error(
+                            "This access code is unavailable. Check it and try again."
+                        )
             return
         st.sidebar.write("Signed in · " + owner)
         if st.sidebar.button("Sign out"):
@@ -93,25 +140,32 @@ def main(db):
         lookup_order(db, owner, r[0])
         for r in db.execute("SELECT id FROM orders WHERE owner=? ORDER BY id", (owner,))
     ]
-    history = db.execute(
-        "SELECT * FROM turns WHERE owner=? ORDER BY seq", (owner,)
-    ).fetchall()
+    history = list(
+        reversed(
+            db.execute(
+                "SELECT * FROM turns WHERE owner=? ORDER BY seq DESC LIMIT 12", (owner,)
+            ).fetchall()
+        )
+    )
     latest = history[-1] if history else None
 
-    st.markdown(
-        '<div class="desk-label">Customer service</div>', unsafe_allow_html=True
-    )
-    st.title("Order desk")
+    st.title("Order desk", anchor=False)
     message = st.session_state.pop("storage_failure", None)
     if message:
         st.error(message)
-    st.caption("Track a shipment, cancel an order, or arrange a return and refund.")
-    chat_tab, orders_tab = st.tabs(["Conversation", "Your orders"])
+    st.write("Track a shipment, cancel an order, or request a return or refund.")
+    tabs_key = "folio_tabs_" + owner
+    if st.session_state.pop("show_conversation", False):
+        st.session_state[tabs_key] = "Conversation"
+    chat_tab, orders_tab = st.tabs(
+        ["Conversation", "Your orders"], key=tabs_key, on_change="rerun"
+    )
 
     def submit(msg):
         interrupted = inject or (hosted and take_timeout(db, owner))
         fault = Fault("lookup_timeout", 1) if interrupted else Fault()
         with st.status("Working on your request…", expanded=True) as box:
+            box.write("Checking your request and the latest order records.")
             original = agent.event
 
             def show(stage, tool, detail, **extra):
@@ -135,12 +189,13 @@ def main(db):
                 st.session_state.storage_failure = reply.text
             if inject and fault.remaining == 0:
                 st.session_state["consumed_fault"] = True
+        st.session_state.show_conversation = True
         st.rerun()
 
     with chat_tab:
-        left, right = st.columns([1.65, 1], gap="large")
+        left, right = st.columns([1.65, 1], gap="medium")
         with left:
-            st.subheader("Conversation")
+            st.subheader("Conversation", anchor=False)
             if not history:
                 st.write("What can I help you with?")
                 suggestions = []
@@ -167,11 +222,21 @@ def main(db):
                 for label, msg in suggestions:
                     if st.button(label, key="start" + msg):
                         submit(msg)
-            for row in history[-12:]:
-                with st.chat_message("user"):
-                    st.text(row["user_text"])
-                with st.chat_message("assistant"):
-                    st.text(row["reply"])
+            if history:
+                with st.container(
+                    height=392,
+                    border=False,
+                    autoscroll=True,
+                    key="folio_messages",
+                    gap="small",
+                ):
+                    for row in history:
+                        with st.chat_message("user", avatar=":material/person:"):
+                            st.text(row["user_text"])
+                        with st.chat_message(
+                            "assistant", avatar=":material/support_agent:"
+                        ):
+                            st.text(row["reply"])
             pending = mem.get("pending")
             if pending:
                 with st.container(border=True):
@@ -191,33 +256,13 @@ def main(db):
             if typed:
                 submit(typed)
         with right:
-            st.subheader("Request activity")
-            with st.container(border=True):
-                states = {
-                    "confirm": "Awaiting confirmation",
-                    "status": "Order checked",
-                    "eligibility": "Return eligibility checked",
-                    "balance": "Refundable balance checked",
-                    "done": "Change recorded",
-                    "refused": "Policy refusal",
-                    "escalated": "Support needed",
-                    "clarify": "Needs details",
-                    "help": "How I can help",
-                    "conversation": "Conversation reply",
-                    "out_of_scope": "Outside Folio support",
-                    "already_done": "Receipt verified",
-                    "dismissed": "Request closed",
-                    "policy": "Policy retrieved",
-                }
-                st.markdown(
-                    "**"
-                    + (
-                        states.get(latest["outcome"], "Ready")
-                        if latest
-                        else "Ready for a request"
-                    )
-                    + "**"
+            st.subheader("Request activity", anchor=False)
+            with st.container(border=True, key="folio_activity", gap="small"):
+                status, color = ACTIVITY.get(
+                    latest["outcome"] if latest else None,
+                    ("Ready for a request", "gray"),
                 )
+                st.badge(status, color=color)
                 st.caption("Current planner · " + planner.model)
                 if latest:
                     events = json.loads(latest["trace"])
@@ -226,13 +271,21 @@ def main(db):
                     )
                     if plan:
                         st.caption("Proposed task · " + plan)
-                    for ev in json.loads(latest["trace"]):
-                        st.markdown(f"**{ev['stage'].title()}** · `{ev['tool']}`")
-                        st.text(ev["detail"])
-                        if ev.get("model_version"):
-                            st.caption("Model response · " + ev["model_version"])
-                        if ev.get("result"):
-                            st.json(ev["result"], expanded=False)
+                    version = next(
+                        (e["model_version"] for e in events if e.get("model_version")),
+                        None,
+                    )
+                    if version:
+                        st.caption("Model response · " + version)
+                    with st.container(key="folio_trace", gap="small"):
+                        for i, ev in enumerate(events):
+                            with st.container(key=f"folio_trace_event_{i}", gap=None):
+                                st.markdown(
+                                    f"**{ev['stage'].title()}** · `{ev['tool']}`"
+                                )
+                                st.text(ev["detail"])
+                                if ev.get("result"):
+                                    st.json(ev["result"], expanded=False)
                 else:
                     st.write(
                         "Your plan, tool calls and policy decisions will appear here as the request progresses."
@@ -245,33 +298,63 @@ def main(db):
                         "Last approved change · " + mem.get("last_confirmed", "None")
                     )
     with orders_tab:
-        st.subheader("Your orders")
-        for fact in orders:
-            with st.container(border=True):
-                st.caption(
-                    f"{fact['id']} · {fact['status'].upper()} · {fact['edition'].upper()}"
-                )
-                st.text(fact["title"])
-                st.write(
-                    f"{fact['author']} · Paid {usd(fact['paid'])} · Refunded {usd(fact['refunded'])}"
-                )
-                if fact["opened"]:
-                    st.caption(
-                        "Return opened "
-                        + fact["opened"]
-                        + " · "
-                        + (
-                            "Received " + fact["arrived"]
-                            if fact["arrived"]
-                            else "Awaiting warehouse receipt"
-                        )
-                    )
-                st.link_button(
-                    "Catalogue record",
-                    f"https://www.gutenberg.org/ebooks/{fact['book']}",
-                )
-                if st.button("Check " + fact["id"], key="ord" + fact["id"]):
-                    submit("Track " + fact["id"])
+        st.subheader("Your orders", anchor=False)
+        if not orders:
+            st.info("There are no orders for this account.")
+        with st.container(key="folio_orders"):
+            for offset in range(0, len(orders), 2):
+                columns = st.columns(2, gap="medium")
+                for column, fact in zip(columns, orders[offset : offset + 2]):
+                    with (
+                        column,
+                        st.container(
+                            border=True,
+                            key="folio_order_card_" + fact["id"],
+                            gap="small",
+                        ),
+                    ):
+                        st.caption(f"{fact['id']} · {fact['edition'].capitalize()}")
+                        status = fact["status"]
+                        color = {
+                            "delivered": "green",
+                            "shipped": "blue",
+                            "cancelled": "gray",
+                        }.get(status, "orange")
+                        st.badge(status.capitalize(), color=color)
+                        st.subheader(fact["title"], anchor=False)
+                        st.text(fact["author"])
+                        paid = usd(fact["paid"]).replace("$", r"\$")
+                        refunded = usd(fact["refunded"]).replace("$", r"\$")
+                        st.caption(f"Paid {paid} · Refunded {refunded}")
+                        if fact["opened"]:
+                            receipt_label = (
+                                "Warehouse received " + fact["arrived"]
+                                if fact["arrived"]
+                                else "Awaiting warehouse receipt"
+                            )
+                            st.caption(
+                                f"Return opened {fact['opened']} · {receipt_label}"
+                            )
+                        elif fact["delivered"]:
+                            st.caption("Delivered " + fact["delivered"])
+                        with st.popover(
+                            "Catalogue record",
+                            type="tertiary",
+                            key="catalogue_" + fact["id"],
+                        ):
+                            st.caption(f"Project Gutenberg work {fact['book']}")
+                            st.text(fact["title"])
+                            st.text(fact["author"])
+                            st.write(
+                                "This book's title and author were imported from "
+                                "Project Gutenberg's public RDF catalogue."
+                            )
+                            st.link_button(
+                                "Open original source",
+                                f"https://www.gutenberg.org/ebooks/{fact['book']}",
+                            )
+                        if st.button("Check " + fact["id"], key="ord" + fact["id"]):
+                            submit("Track " + fact["id"])
 
 
 hosted = os.getenv("FOLIO_MODE") == "public" or st.get_option("server.address") not in {
